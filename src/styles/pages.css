@@ -1476,7 +1476,7 @@ body .o-cue a:is(:hover, :focus-visible) {
   line-height: 1.45;
 }
 
-/* Keep the hit target generous but make the visible navigation highlight hug the text. */
+/* Use the same 40px navigation highlight on every page, independent of the hit target. */
 #main-nav a:not(.nav-give) {
   isolation: isolate;
   position: relative;
@@ -1497,8 +1497,8 @@ body .o-cue a:is(:hover, :focus-visible) {
   pointer-events: none;
   inset-inline: 0;
   top: 50%;
-  height: 1.875rem;
-  border-radius: 6px;
+  height: 2.5rem;
+  border-radius: 7px;
   transform: translateY(-50%);
   background-color: transparent;
   transition: background-color 220ms var(--settle);
@@ -1514,6 +1514,6 @@ body .o-cue a:is(:hover, :focus-visible) {
     min-height: 3.25rem;
   }
   #main-nav a:not(.nav-give)::before {
-    height: 2.375rem;
+    height: 2.5rem;
   }
 }
