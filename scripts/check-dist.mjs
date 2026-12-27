@@ -1,21 +1,18 @@
-// Verifies that every file dist/ refers to exists and resolves below a subpath such as /corelab-web/.
+// Verifies that every file dist/ refers to exists and resolves from the site root.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const root = 'https://pages.example';
-const base = '/corelab-web/';
 const errors = [];
 let checked = 0;
 
 function check(from, reference) {
   if (!reference || /^(#|data:|mailto:|tel:)/.test(reference)) return;
-  const url = new URL(reference, root + base + from);
+  const url = new URL(reference, `${root}/${from}`);
   if (url.origin !== root) return;
   checked++;
   const file = decodeURIComponent(url.pathname);
-  if (!file.startsWith(base)) errors.push(`${from}: ${reference} leaves ${base}`);
-  else if (!existsSync(join('dist', file.slice(base.length) || 'index.html')))
-    errors.push(`${from}: ${reference} is missing`);
+  if (!existsSync(join('dist', file === '/' ? 'index.html' : file))) errors.push(`${from}: ${reference} is missing`);
 }
 
 const pages = readdirSync('dist').filter((name) => name.endsWith('.html'));
@@ -34,4 +31,4 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`PASS: ${checked} references in ${pages.length} pages resolve below ${base}.`);
+console.log(`PASS: ${checked} references in ${pages.length} pages resolve.`);

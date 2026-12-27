@@ -16,7 +16,7 @@
       property="og:description"
       content="Tổng số tiền quỹ bộ kit CoreLab đã nhận và cách mỗi khoản góp được xác nhận với ngân hàng."
     />
-    <meta property="og:image" content="https://huypham-cse.github.io/corelab-web/assets/web/share.jpg" />
+    <meta property="og:image" content="https://corelab-opc.github.io/assets/web/share.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Hộp kit thí nghiệm Vật lí 10 của CoreLab" />
@@ -44,10 +44,12 @@
       crossorigin
       href="../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
     />
+    <link rel="stylesheet" href="./assets/corelab-live.css" />
+    <script type="module" src="../src/features/public-board.js"></script>
     <script>
       document.documentElement.classList.add("js");
     </script>
-  <link rel="stylesheet" href="./assets/corelab-live.css"><script type="module" src="../src/features/public-board.js"></script></head>
+  </head>
   <body>
     <a class="skip-link" href="#main">Đến nội dung chính</a>
     <header class="site-header">
@@ -63,14 +65,87 @@
       </nav>
     </header>
     <main id="main">
-<section class="cl-live" id="cl-public-board" aria-labelledby="cl-live-title">
-  <header class="cl-live-head"><div><p class="cl-live-kicker"><span class="cl-live-dot"></span> Sổ quỹ công khai</p><h2 id="cl-live-title">Bảng đóng góp<br><em>trực tiếp.</em></h2><p>Mỗi khoản đã xác nhận là một bước đưa thí nghiệm đến gần học sinh hơn.</p></div><div class="cl-live-actions"><span id="cl-live-status" role="status">Đang kết nối sổ quỹ…</span><button type="button" class="button button-quiet" id="cl-live-full">Toàn màn hình</button><a class="button button-warm" href="./donate.html">Ủng hộ CoreLab</a></div></header>
-  <div class="cl-live-summary"><div><span>Tổng đã nhận</span><strong id="cl-live-total">—</strong><small>Chỉ tính khoản đã xác nhận</small></div><div><span>Lượt đóng góp</span><strong id="cl-live-count">—</strong><small>Không tính khoản đang chờ</small></div><div class="cl-live-goal"><span>Một lớp học có thêm cơ hội</span><strong>Bộ kit Vật lí 10</strong><small>6 thí nghiệm cơ học · CoreLab</small></div></div>
-  <div class="cl-live-grid">
-    <section class="cl-live-panel"><div class="cl-panel-head"><div><h3>Vừa đóng góp</h3><p>50 khoản xác nhận gần nhất</p></div><button type="button" class="button button-quiet" id="cl-live-refresh">Làm mới</button></div><label class="cl-search">Tìm tên người đóng góp<input id="cl-live-search" type="search" placeholder="Nhập tên…" autocomplete="off"></label><div class="cl-table-scroll" tabindex="0"><table class="cl-table"><thead><tr><th>Người đóng góp</th><th>Thời gian</th><th>Số tiền</th></tr></thead><tbody id="cl-live-rows"></tbody></table></div><p class="cl-live-empty" id="cl-live-empty">Đang tải các khoản góp…</p></section>
-    <section class="cl-live-panel cl-top-panel"><div class="cl-panel-head"><div><h3>Đóng góp cao nhất</h3><p>10 khoản lớn nhất theo thời gian</p></div></div><div class="cl-filters" aria-label="Khoảng thời gian"><button type="button" data-cl-period="day" aria-pressed="false">Ngày</button><button type="button" data-cl-period="week" aria-pressed="false">Tuần</button><button type="button" data-cl-period="month" aria-pressed="true">Tháng</button><button type="button" data-cl-period="year" aria-pressed="false">Năm</button></div><ol id="cl-live-rank" class="cl-rank"></ol><p class="cl-live-empty" id="cl-rank-empty">Đang tải xếp hạng…</p><div class="cl-live-cta"><p><b>Mỗi đóng góp đều đáng quý.</b><br>Không có mức góp nào là quá nhỏ.</p><a href="./donate.html" class="button button-warm">Góp cho bộ kit</a></div></section>
-  </div><p class="cl-live-fine">Tự cập nhật mỗi 15 giây. Tên chỉ hiển thị nếu người đóng góp đồng ý; email, nội dung chuyển khoản và mã giao dịch không công khai.</p>
-</section>
+      <section class="cl-live" id="cl-public-board" aria-labelledby="cl-live-title">
+        <header class="cl-live-head">
+          <div>
+            <p class="cl-live-kicker"><span class="cl-live-dot"></span> Sổ quỹ công khai</p>
+            <h2 id="cl-live-title">Bảng đóng góp<br /><em>trực tiếp.</em></h2>
+            <p>Mỗi khoản đã xác nhận là một bước đưa thí nghiệm đến gần học sinh hơn.</p>
+          </div>
+          <div class="cl-live-actions">
+            <span id="cl-live-status" role="status">Đang kết nối sổ quỹ…</span
+            ><button type="button" class="button button-quiet" id="cl-live-full">Toàn màn hình</button
+            ><a class="button button-warm" href="./donate.html">Ủng hộ CoreLab</a>
+          </div>
+        </header>
+        <div class="cl-live-summary">
+          <div>
+            <span>Tổng đã nhận</span><strong id="cl-live-total">—</strong><small>Chỉ tính khoản đã xác nhận</small>
+          </div>
+          <div>
+            <span>Lượt đóng góp</span><strong id="cl-live-count">—</strong><small>Không tính khoản đang chờ</small>
+          </div>
+          <div class="cl-live-goal">
+            <span>Một lớp học có thêm cơ hội</span><strong>Bộ kit Vật lí 10</strong
+            ><small>6 thí nghiệm cơ học · CoreLab</small>
+          </div>
+        </div>
+        <div class="cl-live-grid">
+          <section class="cl-live-panel">
+            <div class="cl-panel-head">
+              <div>
+                <h3>Vừa đóng góp</h3>
+                <p>50 khoản xác nhận gần nhất</p>
+              </div>
+              <button type="button" class="button button-quiet" id="cl-live-refresh">Làm mới</button>
+            </div>
+            <label class="cl-search"
+              >Tìm tên người đóng góp<input
+                id="cl-live-search"
+                type="search"
+                placeholder="Nhập tên…"
+                autocomplete="off"
+            /></label>
+            <div class="cl-table-scroll" tabindex="0">
+              <table class="cl-table">
+                <thead>
+                  <tr>
+                    <th>Người đóng góp</th>
+                    <th>Thời gian</th>
+                    <th>Số tiền</th>
+                  </tr>
+                </thead>
+                <tbody id="cl-live-rows"></tbody>
+              </table>
+            </div>
+            <p class="cl-live-empty" id="cl-live-empty">Đang tải các khoản góp…</p>
+          </section>
+          <section class="cl-live-panel cl-top-panel">
+            <div class="cl-panel-head">
+              <div>
+                <h3>Đóng góp cao nhất</h3>
+                <p>10 khoản lớn nhất theo thời gian</p>
+              </div>
+            </div>
+            <div class="cl-filters" aria-label="Khoảng thời gian">
+              <button type="button" data-cl-period="day" aria-pressed="false">Ngày</button
+              ><button type="button" data-cl-period="week" aria-pressed="false">Tuần</button
+              ><button type="button" data-cl-period="month" aria-pressed="true">Tháng</button
+              ><button type="button" data-cl-period="year" aria-pressed="false">Năm</button>
+            </div>
+            <ol id="cl-live-rank" class="cl-rank"></ol>
+            <p class="cl-live-empty" id="cl-rank-empty">Đang tải xếp hạng…</p>
+            <div class="cl-live-cta">
+              <p><b>Mỗi đóng góp đều đáng quý.</b><br />Không có mức góp nào là quá nhỏ.</p>
+              <a href="./donate.html" class="button button-warm">Góp cho bộ kit</a>
+            </div>
+          </section>
+        </div>
+        <p class="cl-live-fine">
+          Tự cập nhật mỗi 15 giây. Tên chỉ hiển thị nếu người đóng góp đồng ý; email, nội dung chuyển khoản và mã giao
+          dịch không công khai.
+        </p>
+      </section>
       <section class="fund-board" id="fund-board" data-fund aria-labelledby="fund-title">
         <div class="fund-main">
           <h1 id="fund-title">Quỹ bộ kit CoreLab</h1>
@@ -185,8 +260,8 @@
         <div>
           <h3>Danh sách người góp</h3>
           <p>
-            Tên chỉ xuất hiện trên bảng đóng góp nếu bạn đồng ý công khai. Nếu đăng nhập trước khi góp, bạn xem lại được khoản của mình
-            trong <a href="./transactions.html">tài khoản</a>.
+            Tên chỉ xuất hiện trên bảng đóng góp nếu bạn đồng ý công khai. Nếu đăng nhập trước khi góp, bạn xem lại được
+            khoản của mình trong <a href="./transactions.html">tài khoản</a>.
           </p>
         </div>
         <div>
@@ -245,4 +320,3 @@
     <script type="module" src="../src/main.js"></script>
   </body>
 </html>
-

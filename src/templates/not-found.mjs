@@ -1,7 +1,7 @@
 // GitHub Pages shows 404.html for every unknown address, at any depth, so its links start from the site root.
 import { doc, img, nav } from './components.js';
 
-const root = `<base href="/corelab-web/"><script>if(!location.pathname.startsWith('/corelab-web/'))document.querySelector('base').href='/'</script>`;
+const root = '<base href="/">';
 export const notFoundPages = {
   '404.html': doc(
     'Không tìm thấy trang này',

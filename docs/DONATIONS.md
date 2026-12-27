@@ -37,7 +37,7 @@ Set these in Supabase → Edge Functions → Secrets.
 
 | Secret                      | Value                                                                                        |
 | --------------------------- | -------------------------------------------------------------------------------------------- |
-| `CORELAB_SITE_ORIGINS`      | Allowed origins, comma-separated, without paths. Production: `https://huypham-cse.github.io` |
+| `CORELAB_SITE_ORIGINS`      | Allowed origins, comma-separated, without paths. Production: `https://corelab-opc.github.io` |
 | `CORELAB_DONATIONS_ENABLED` | `false` until launch approval                                                                |
 | `CORELAB_BANK_BIN`          | Six-digit VietQR bank identifier                                                             |
 | `CORELAB_BANK_ACCOUNT`      | Receiving account number, or the virtual account made in SePay                               |

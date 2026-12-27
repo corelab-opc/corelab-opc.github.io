@@ -41,7 +41,7 @@ const descriptions = {
   'Không tìm thấy trang này': 'Địa chỉ này không có trên trang CoreLab.',
   'Hệ thống thiết kế': 'Màu, chữ và thành phần giao diện của trang CoreLab, dành cho người làm web.',
 };
-const site = 'https://huypham-cse.github.io/corelab-web/'; // Link previews need an absolute image address.
+const site = 'https://corelab-opc.github.io/'; // Link previews need an absolute image address.
 
 const links = [
   ['index.html', 'Bộ kit'],
