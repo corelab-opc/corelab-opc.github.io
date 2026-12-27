@@ -1399,3 +1399,79 @@ body .o-cue a:is(:hover, :focus-visible) {
 @media (prefers-reduced-motion: reduce) {
   .lab-index li:is(:hover, :focus-within) img { scale: 1; }
 }
+
+/* Header refinement: reserve actual space for hover accents instead of drawing outside link bounds. */
+.site-header .brand {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#main-nav {
+  min-width: 0;
+}
+#main-nav a:not(.nav-give) {
+  padding-inline: .65rem;
+  min-height: 2.5rem;
+  border-radius: 7px;
+  box-shadow: none;
+  white-space: nowrap;
+  transition: color 220ms var(--settle), background-color 220ms var(--settle);
+}
+#main-nav a:not(.nav-give)[aria-current] {
+  color: var(--navy);
+  background-color: var(--sky);
+  box-shadow: none;
+}
+#main-nav a:not(.nav-give):is(:hover, :focus-visible) {
+  color: var(--navy);
+  background-color: var(--cream);
+  box-shadow: none;
+}
+#main-nav a[aria-current]:not(.nav-give):not(:hover):not(:focus-visible) {
+  color: var(--navy);
+}
+#main-nav .nav-give {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (min-width: 1021px) {
+  #main-nav {
+    gap: clamp(.25rem, .85vw, .85rem);
+  }
+  #main-nav a:not(.nav-give) {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 1020px) {
+  #main-nav {
+    gap: .35rem;
+  }
+  #main-nav a:not(.nav-give) {
+    min-height: 3.25rem;
+    padding-inline: .85rem;
+    border-bottom: none;
+    white-space: normal;
+  }
+  #main-nav .nav-give {
+    margin-top: .65rem;
+  }
+}
+
+/* Bigger type across all six experiment cards, with natural wrapping on narrow cards. */
+.lab-index-text {
+  gap: .4rem;
+  padding: .5rem clamp(1.1rem, 1.8vw, 1.8rem) 1.6rem;
+}
+.lab-index-text b {
+  font-size: clamp(1.12rem, 1.35vw, 1.4rem);
+  line-height: 1.35;
+}
+.lab-index-text strong {
+  max-width: 28ch;
+  font-size: clamp(1.75rem, 2.65vw, 2.65rem);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.lab-index-text small {
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  line-height: 1.45;
+}
