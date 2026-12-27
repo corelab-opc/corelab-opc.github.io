@@ -1284,3 +1284,118 @@ main > .ds:last-child {
     forced-color-adjust: none;
   }
 }
+
+/* Interaction polish: stationary surfaces, quiet accents, and no animated underlines. */
+#main-nav .nav-line,
+#main-nav a:not(.nav-give)::after {
+  display: none;
+}
+#main-nav a:not(.nav-give) {
+  border-radius: 6px;
+  text-decoration: none;
+  transition: color 240ms var(--settle), background-color 240ms var(--settle), box-shadow 240ms var(--settle);
+}
+#main-nav a:not(.nav-give)[aria-current] {
+  color: var(--navy);
+  background-color: var(--sky);
+}
+#main-nav a:not(.nav-give):is(:hover, :focus-visible) {
+  color: var(--navy);
+  background-color: var(--cream);
+}
+@media (min-width: 1021px) {
+  #main-nav a:not(.nav-give)[aria-current] {
+    box-shadow: 0 0 0 6px var(--sky);
+  }
+  #main-nav a:not(.nav-give):is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 6px var(--cream);
+  }
+}
+#main-nav .nav-give,
+.button {
+  transition: background-color 240ms var(--settle), color 240ms var(--settle), border-color 240ms var(--settle), box-shadow 240ms var(--settle), transform 200ms var(--settle);
+}
+#main-nav .nav-give:hover,
+.button:not(:disabled):hover {
+  transform: none;
+}
+#main-nav .nav-give:hover {
+  box-shadow: 0 3px 0 #c98f12;
+}
+.button:not(:disabled):hover {
+  box-shadow: 0 3px 0 var(--side);
+}
+#main-nav .nav-give:active,
+.button:not(:disabled):active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--side, #c98f12);
+}
+
+main :is(p, dd, .contents div, .dots li) > a:not([class]),
+main :is(p, dd, .contents div, .dots li) > a:not([class]):hover,
+.text-link,
+.text-link:hover,
+.lab-more a,
+.contact-direct a,
+.preview-banner a,
+body .o-skip,
+body .o-cue a:hover,
+.footer-top nav a:hover,
+.page-foot button:hover {
+  text-decoration: none;
+}
+main :is(p, dd, .contents div, .dots li) > a:not([class]),
+.text-link,
+.lab-more a,
+.contact-direct a,
+.preview-banner a,
+body .o-skip,
+body .o-cue a,
+.footer-top nav a,
+.page-foot button {
+  transition: color 240ms var(--settle);
+}
+.lab-more a:is(:hover, :focus-visible),
+.contact-direct a:is(:hover, :focus-visible),
+.preview-banner a:is(:hover, :focus-visible),
+body .o-skip:is(:hover, :focus-visible),
+body .o-cue a:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+.page-foot button:hover {
+  color: var(--yellow);
+}
+
+/* Keep the experiment card border and title still; only the kit image zooms. */
+.lab-index li::before {
+  pointer-events: none;
+  transition: opacity 320ms var(--settle);
+}
+.lab-index li:is(:hover, :focus-within)::before,
+.lab-index li:is(:hover, :focus-within) a {
+  translate: none;
+  transform: none;
+  scale: none;
+}
+.lab-index a {
+  transition: border-color 320ms var(--settle);
+}
+.lab-index-text strong,
+.lab-index li:hover strong {
+  text-decoration: none;
+}
+.lab-index-image {
+  overflow: hidden;
+}
+.lab-index-image img {
+  transition: scale 520ms var(--settle);
+}
+.lab-index li:is(:hover, :focus-within) img {
+  scale: 1.04;
+}
+@media (hover: none) {
+  .lab-index li:hover img:not(:focus-visible) { scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-index li:is(:hover, :focus-within) img { scale: 1; }
+}
