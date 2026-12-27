@@ -7,7 +7,7 @@ CoreLab is a cardboard physics kit and a Vietnamese virtual lab. The site is sta
 - Website text is Vietnamese. Documentation and code comments are English.
 - Edit `src/templates/`, then run `npm run generate`. Never edit `web/` by hand. Commit both.
 - Keep the 21 page URLs and `404.html`, `public/assets/` URLs, `VITE_*` names, Edge Function names and applied migrations unchanged. Add a new migration for a schema change.
-- Links and assets must work below `/corelab-web/`. Use `./` paths and run `npm run test:dist` after a build.
+- The site is served from the domain root. Use `./` paths and run `npm run test:dist` after a build.
 - The handbook and 3D kit are the visual identity; read [docs/DESIGN.md](docs/DESIGN.md) before changing the look. Keep the logo. No photorealistic people.
 - Figures and articles in `story.html` come from `src/templates/origin-sources.mjs`; read [docs/ORIGIN-STORY.md](docs/ORIGIN-STORY.md) before changing them.
 - Physics lives in `src/lab/models.js`. Change it together with its tests and [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).

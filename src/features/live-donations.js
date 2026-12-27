@@ -143,7 +143,7 @@ export async function initLiveDonations() {
       name: donor.value.trim(),
       email: get('live-donation-email').value,
       message: message.value.trim(),
-      anonymous: get('live-donation-anon').checked,
+      anonymous: !(get('live-donation-anon').checked && get('live-donation-anon').hasAttribute('data-public-consent')),
     };
     // Keep this id for retries if the request arrives but the response gets lost.
     sessionStorage.setItem('corelab-receipt', id);
@@ -153,6 +153,11 @@ export async function initLiveDonations() {
         const code = transferNote({ ...body, time: Date.now() });
         return { id, code, amount: body.amount, paid_at: null, bank: null, unsaved: true };
       });
+      if (!body.anonymous && !data.unsaved && !data.paid_at) {
+        const { supabase } = await backend();
+        const { data: agreed, error } = await supabase.rpc('corelab_consent_public_name', { p_receipt: data.id, p_code: data.code });
+        if (error || !agreed) throw error || new Error('Consent was not saved');
+      }
       note.hidden = false;
       show(data);
       heading.tabIndex = -1;
@@ -221,3 +226,5 @@ export async function initLiveDonations() {
     }
   }
 }
+
+

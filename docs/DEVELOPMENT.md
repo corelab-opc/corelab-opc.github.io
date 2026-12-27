@@ -10,7 +10,7 @@ Run everything from the repository root with Node.js 24.
 | `npm run generate`        | Rebuild `web/` from the templates                                                                   |
 | `npm test`                | Unit tests, internal links, generated-HTML drift, image budgets                                     |
 | `npm run build`           | Generate pages and write the production site to `dist/`                                             |
-| `npm run test:dist`       | Check that every reference in `dist/` works below `/corelab-web/`                                   |
+| `npm run test:dist`       | Check that every reference in `dist/` resolves                                                      |
 | `npm run preview`         | Serve `dist/` locally                                                                               |
 | `npm run test:live`       | Check live Auth settings and that anonymous reads are denied. Creates no account and sends no email |
 | `npm run assets:optimize` | Rebuild `public/assets/web/` from the original images                                               |
@@ -67,13 +67,17 @@ http://127.0.0.1:5173/auth-callback.html
 http://127.0.0.1:5173/reset-password.html
 http://localhost:5173/auth-callback.html
 http://localhost:5173/reset-password.html
-https://huypham-cse.github.io/corelab-web/auth-callback.html
-https://huypham-cse.github.io/corelab-web/reset-password.html
+https://corelab-opc.github.io/auth-callback.html
+https://corelab-opc.github.io/reset-password.html
 ```
+
+Undeclared Auth settings, such as SMTP, keep their hosted values. To push only these addresses, run `npx supabase@3.8.0 config diff --remote=qmcjdkrmwzlkrydpifbl`, review it, then run the same command with `push` instead of `diff`.
+
+An address missing from this list is not an error: Supabase quietly sends the visitor to the Site URL instead. The link is already used by then, so opening it again reports `otp_expired`.
 
 Registration and recovery from the live site still need a test with a real inbox.
 
-`CORELAB_SITE_ORIGINS` is a different setting. It takes origins only, such as `https://huypham-cse.github.io`, with no path or trailing slash.
+`CORELAB_SITE_ORIGINS` is a different setting. It takes origins only, such as `https://corelab-opc.github.io`, with no path or trailing slash.
 
 ### Sending Auth email
 

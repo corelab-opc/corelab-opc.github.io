@@ -6,7 +6,7 @@ import { INTRO_KEY, introScript } from '../src/lib/intro.js';
 import { articles, paper, report } from '../src/templates/origin-sources.mjs';
 
 const story = readFileSync('web/story.html', 'utf8');
-const visit = ({ pathname = '/corelab-web/', search = '', hash = '', seen, storage = 'on' } = {}) => {
+const visit = ({ pathname = '/', search = '', hash = '', seen, storage = 'on' } = {}) => {
   let opened = null;
   const items = new Map(seen ? [[INTRO_KEY, seen]] : []);
   const refuse = () => {
@@ -35,7 +35,7 @@ test('the site root opens the story once, and leaves nothing but the preference 
 });
 
 test('named pages, section links and email links never redirect', () => {
-  assert.equal(visit({ pathname: '/corelab-web/index.html' }).opened, null);
+  assert.equal(visit({ pathname: '/index.html' }).opened, null);
   assert.equal(visit({ hash: '#su-menh' }).opened, null);
   assert.equal(visit({ search: '?code=abc' }).opened, null);
   assert.equal(visit({ search: '?error=access_denied' }).opened, null);
