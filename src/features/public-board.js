@@ -46,9 +46,40 @@ if (root) {
   }));
   el('search').addEventListener('input',renderRecent);
   el('refresh').addEventListener('click',update);
-  const full=el('full'); full.hidden=!document.fullscreenEnabled;
-  full.addEventListener('click',()=>{ if(document.fullscreenElement===root) document.exitFullscreen().catch(()=>{}); else root.requestFullscreen().catch(()=>{}); });
-  document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement===root?'Thoát toàn màn hình':'Toàn màn hình');
+  const full=el('full');
+  const isPresenting=()=>document.fullscreenElement===root||root.classList.contains('cl-presenting');
+  function syncPresentation(){
+    const active=isPresenting();
+    full.textContent=active?'Thoát toàn màn hình':'Toàn màn hình';
+    full.setAttribute('aria-pressed',String(active));
+    document.documentElement.classList.toggle('cl-presentation-open',active);
+    if(active){
+      el('search').value='';
+      renderRecent();
+      root.scrollTop=0;
+    }
+  }
+  async function togglePresentation(){
+    if(document.fullscreenElement===root){
+      await document.exitFullscreen();
+    } else if(root.classList.contains('cl-presenting')){
+      root.classList.remove('cl-presenting');
+    } else if(document.fullscreenEnabled&&root.requestFullscreen){
+      try{await root.requestFullscreen();}
+      catch{root.classList.add('cl-presenting');}
+    } else {
+      root.classList.add('cl-presenting');
+    }
+    syncPresentation();
+  }
+  full.setAttribute('aria-pressed','false');
+  full.addEventListener('click',()=>togglePresentation().catch(syncPresentation));
+  document.addEventListener('fullscreenchange',syncPresentation);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&root.classList.contains('cl-presenting')){
+      root.classList.remove('cl-presenting');syncPresentation();full.focus();
+    }
+  });
   update(); setInterval(()=>{if(!document.hidden)update()},15000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 }
