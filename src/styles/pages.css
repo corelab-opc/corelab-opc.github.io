@@ -1475,3 +1475,45 @@ body .o-cue a:is(:hover, :focus-visible) {
   font-size: clamp(1rem, 1.15vw, 1.15rem);
   line-height: 1.45;
 }
+
+/* Keep the hit target generous but make the visible navigation highlight hug the text. */
+#main-nav a:not(.nav-give) {
+  isolation: isolate;
+  position: relative;
+  min-height: 2.75rem;
+  line-height: 1.25;
+  background-color: transparent;
+  transition: color 220ms var(--settle);
+}
+#main-nav a:not(.nav-give)[aria-current],
+#main-nav a:not(.nav-give):is(:hover, :focus-visible) {
+  background-color: transparent;
+  box-shadow: none;
+}
+#main-nav a:not(.nav-give)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-inline: 0;
+  top: 50%;
+  height: 1.875rem;
+  border-radius: 6px;
+  transform: translateY(-50%);
+  background-color: transparent;
+  transition: background-color 220ms var(--settle);
+}
+#main-nav a:not(.nav-give)[aria-current]::before {
+  background-color: var(--sky);
+}
+#main-nav a:not(.nav-give):is(:hover, :focus-visible)::before {
+  background-color: var(--cream);
+}
+@media (max-width: 1020px) {
+  #main-nav a:not(.nav-give) {
+    min-height: 3.25rem;
+  }
+  #main-nav a:not(.nav-give)::before {
+    height: 2.375rem;
+  }
+}
