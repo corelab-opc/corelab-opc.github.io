@@ -117,7 +117,7 @@ function initReading(section) {
   new ResizeObserver(draw).observe(band);
 }
 
-/** Two carts to pull and let go. The room for them is reserved only where they can be shown. */
+/** Two carts to pull and let go. A picture of them stays wherever the live ones cannot be shown. */
 function initTrack(track) {
   if (!canShow3d()) return;
   track.dataset.live = '';
@@ -129,6 +129,7 @@ function initTrack(track) {
       import('../kit/carts.js')
         .then(({ createCarts }) => {
           carts = createCarts(track.querySelector('.track-stage'));
+          carts.stage.ready.then(() => (track.querySelector('picture').hidden = true));
           if (calm()) return;
           // One push when the band comes into view shows that they roll.
           new IntersectionObserver(

@@ -31,6 +31,8 @@ export const images = {
   'dinh-luat-hooke': render(1000, 700),
   'class-boxes': render(2400, 1200),
   'class-boxes-given': render(1720, 860),
+  carts: render(2000, 500),
+  'carts-narrow': render(960, 512),
   'hook-drawn': render(900, 2000),
   'hook-solid': render(900, 2000),
   'steel-nut': render(260, 240),
