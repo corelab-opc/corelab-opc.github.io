@@ -12,7 +12,7 @@ One idea runs through it: a real measuring board answers a question that a page 
 | 1 Conditions | `#dieu-kien` | 100 squares, 38.73 of them filled, the five figures of the report on one axis, scope and source                   |
 | 2 Press      | `#tiet-hoc`  | Three reports of shortage, then two about people who built their own equipment                                    |
 | 3 Question   | `#cau-hoi`   | A blueprint of a school lab turns into the CoreLab box in the same view, then close-ups                           |
-| 4 Hope       | `#uoc-mo`    | The mission: what exists, what is aimed at, what is not done                                                      |
+| 4 Hope       | `#uoc-mo`    | The mission: what CoreLab is, its goal, its direction                                                             |
 | 5 Start      | `#bat-dau`   | The box closes in the first frame of the homepage                                                                 |
 
 The first published version also had a table of the six experiments, a Hooke trial and a chapter from screen to table. The owner had them removed on 25 December 2026; the Virtual Lab and the homepage cover the same ground.
@@ -54,15 +54,15 @@ All links were opened on 24 December 2026.
 
 Limits to respect when editing:
 
-- The figures cover **minimum teaching equipment in all subjects**, not physics equipment, and not the share of pupils without a lab.
-- **50.63% is doubtful as a 2024–2025 figure.** The press quoted the same number in August 2024 for the 2023–2024 year, with other values for each level. The page shows it as a secondary bar, says so and links to that article. Do not use it as a headline or to show a trend.
-- The articles describe the wider situation. None of them is about CoreLab, and the page says so.
+- The figures cover **minimum teaching equipment in all subjects**, not physics equipment, and not the share of pupils without a lab. The page no longer says so, at the owner's request (27 December 2026).
+- **50.63% is doubtful as a 2024–2025 figure.** The press quoted the same number in August 2024 for the 2023–2024 year, with other values for each level. The page shows it as a secondary bar and links to that article; the owner removed the sentence that explained it on 27 December 2026. Do not use it as a headline or to show a trend.
+- The articles describe the wider situation. None of them is about CoreLab. The owner removed the paragraph that said so on 27 December 2026; never suggest otherwise.
 - Headlines are quoted word for word; summaries are ours.
 - VOV reports 58.9% for upper secondary in an earlier period. Its screenshot shows that figure, so the summary says that it cannot be compared with 38.73%.
 
 ## Image rights
 
-The clippings are screenshots of the five article pages, taken on 25 December 2026 at the owner's request. They show the masthead, headline, date and opening lines, link to the article and name the publisher. Advertising, share buttons and sidebars are hidden and the page says so. The author portrait on Dân trí, which did not load, is hidden too. Nothing else is altered.
+The clippings are screenshots of the five article pages, taken on 25 December 2026 at the owner's request. They show the masthead, headline, date and opening lines, link to the article and name the publisher. Advertising, share buttons and sidebars are hidden. The page said so until the owner removed that paragraph on 27 December 2026. The author portrait on Dân trí, which did not load, is hidden too. Nothing else is altered.
 
 **No publisher has given permission.** Remove a screenshot if its publisher objects. Keep article photographs out: they belong to other people, and the one in Giáo dục & Thời đại shows recognisable students.
 

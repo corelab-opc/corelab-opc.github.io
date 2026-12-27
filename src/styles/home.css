@@ -87,6 +87,23 @@
 .opening .actions {
   margin-top: 2rem;
 }
+.chapter-text > .contest {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  padding: 0.35rem 0.95rem 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--grid);
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.contest img {
+  width: auto;
+  height: 2.3rem;
+}
 .counts {
   display: grid;
   grid-template-columns: 1fr;
@@ -375,8 +392,22 @@
     flex-direction: column-reverse;
     align-items: stretch;
   }
+  /* The buttons share a row and the tag is small, which leaves the box its room. */
   html.js .kit-story:not([data-still]) .opening .actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
     margin-top: 1.2rem;
+  }
+  html.js .kit-story:not([data-still]) .opening .button {
+    padding-inline: clamp(0.5rem, 3.2vw, 1.45rem);
+    white-space: nowrap;
+  }
+  .chapter-text > .contest {
+    padding-block: 0.2rem;
+    font-size: 0.92rem;
+  }
+  .contest img {
+    height: 1.7rem;
   }
   html.js .kit-story:not([data-still]) .counts {
     grid-template-columns: 1fr 1fr;
@@ -508,10 +539,6 @@
 }
 .reading-head em {
   white-space: nowrap;
-}
-.reading-head p {
-  max-width: 30rem;
-  margin-top: 0.8rem;
 }
 .big-ruler {
   position: relative;
@@ -944,6 +971,9 @@
   .reading-foot {
     max-width: none;
   }
+  .reading-head em {
+    white-space: normal;
+  }
   .reading-board {
     position: relative;
     order: 1;
@@ -1120,6 +1150,10 @@
   }
 }
 @media (max-width: 379px) {
+  html.js .kit-story:not([data-still]) .opening .button {
+    padding-inline: 0.5rem;
+    font-size: 0.9rem;
+  }
   .journey span {
     padding-inline: 0.9rem;
     font-size: 0.95rem;

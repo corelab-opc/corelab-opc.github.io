@@ -30,7 +30,7 @@ const opening = `
    <button class="o-turn" type="button" data-turn aria-label="Kéo để xoay hộp, hoặc dùng phím mũi tên"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 9c4 11 36 11 40 0M4 9l-1 8M4 9l7 3M44 9l1 8M44 9l-7 3"/></svg>Kéo để xoay hộp</button>
   </div>
   <div class="o-beat" data-beat="0" data-on>
-   <h1><span>Có những điều</span> <span>không thể học</span> <span>chỉ bằng cách</span> <span><em>nhìn.</em></span></h1>
+   <h1 class="soft"><span>Có những điều</span> <span>không thể học</span> <span>chỉ bằng cách</span> <span><em>nhìn.</em></span></h1>
    <p class="o-cue"><a href="#nho-va-hieu">Cuộn để khám phá</a></p>
   </div>
   <div class="o-beat" data-beat="1" id="nho-va-hieu">
@@ -61,7 +61,6 @@ const data = `
    <rect class="kraft" x="-1" y="-.3" width="11.4" height="10.6"/><rect class="paper" x="-.8" y="-.1" width="11" height="10.2"/>
    <g class="filled">${squares}</g><path class="lines" d="${gridLines}"/><g class="numbers">${gridNumbers}</g>
   </svg>
-  <figcaption>100 ô là số thiết bị tối thiểu mà các trường cần có. Ô tô màu là phần đã có.</figcaption>
  </figure>
  <div class="o-number"><p class="o-big"><span class="sr-only">38,73%</span><span aria-hidden="true" data-count="${share}">${percent(share)}</span><i aria-hidden="true">%</i></p><p>Tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu ở cấp THPT.</p></div>
  <div class="o-why">
@@ -72,9 +71,9 @@ const data = `
   <h3>Cùng báo cáo, theo từng cấp học</h3>
   <dl>${[...report.levels, ['Trung bình cả nước', report.average]].map(([name, value], i) => `<div${name === 'THPT' ? ' class="here"' : i === 4 ? ' class="all"' : ''}><dt>${name}</dt><dd><i style="--v:${value}" aria-hidden="true"></i><b>${percent(value)}%</b></dd></div>`).join('')}</dl>
   <div class="o-axis" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<span style="--v:${v}">${v}</span>`).join('')}</div>
-  <p class="fine">50,63% là tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu trung bình cả nước. Báo chí cũng dẫn con số này cho năm học 2023–2024, nên chưa thể so sánh hai năm. ${out(report.averageBefore, 'Xem bài đối chiếu', 'Pháp Luật TP.HCM, 19/8/2024')}</p>
+  <p class="fine">${out(report.averageBefore, 'Xem bài đối chiếu', 'Pháp Luật TP.HCM, 19/8/2024')}</p>
  </div>
- <div class="o-source"><p><b>Nguồn.</b> ${report.publisher}, <cite>${report.title}</cite>, ngày ${day(report.date)}, ${report.where}. ${out(report.url, 'Mở báo cáo gốc', 'PDF, trang 33')}</p><p>Số liệu tính chung thiết bị của mọi môn học. Đây không phải tỷ lệ phòng thí nghiệm Vật lí, tỷ lệ trường học hay tỷ lệ học sinh, và không phải khảo sát của CoreLab.</p></div>
+ <div class="o-source"><p><b>Nguồn.</b> ${report.publisher}, <cite>${report.title}</cite>, ngày ${day(report.date)}, ${report.where}. ${out(report.url, 'Mở báo cáo gốc', 'PDF, trang 33')}</p></div>
 </section>`;
 
 // Each card is the real article page; its headline is repeated as text because it gets small on a phone.
@@ -84,8 +83,7 @@ const clip = (id) => {
 };
 const press = `
 <section class="o-press" id="tiet-hoc" aria-labelledby="press-title">
- <div class="o-press-head"><h2 id="press-title">Báo chí nói gì về chuyện <em>dạy chay, học chay</em></h2>
- <p>Năm bài báo dưới đây do các tòa soạn thực hiện độc lập và không viết về CoreLab. Tiêu đề giữ nguyên văn, phần tóm tắt là của chúng mình. Ảnh chụp trang báo ngày 25/12/2026, đã ẩn quảng cáo và cắt gọn.</p></div>
+ <h2 id="press-title">Báo chí nói gì về chuyện <em>dạy chay, học chay</em></h2>
  <div class="o-wall" data-watch>
   ${clip('nld')}
   ${clip('giaoduc')}
@@ -99,12 +97,7 @@ const press = `
  <p class="o-paper"><b>Đọc thêm.</b> ${paper.author}, <cite>${paper.title}</cite>, ${paper.journal}. ${out(paper.url, 'Xem bài nghiên cứu', paper.title)}</p>
 </section>`;
 
-const things = [
-  'Một chiếc hộp carton.',
-  'Đai ốc và dây thun.',
-  'Hai chiếc xe lăn bằng bìa.',
-  'Một cuốn sổ tay 12 trang.',
-];
+const things = ['Một chiếc hộp carton.', 'Đai ốc và dây thun.', 'Xe tái chế.', 'Sổ tay CoreLab.'];
 const question = `
 <section class="o-scene o-room" id="cau-hoi" data-scene="room" style="--beats:7" aria-labelledby="question">
  <div class="o-frame">
@@ -120,7 +113,7 @@ const question = `
    ${still('room-kit', 'Hộp kit CoreLab mở nắp, đặt đúng vị trí của căn phòng trong bản vẽ')}
   </div>
   <div class="o-beat o-things" data-beat="3 4 5 6">
-   <h3>CoreLab bắt đầu <br>từ những món đồ này.</h3>
+   <h3>CoreLab bắt đầu từ:</h3>
    <ul>${things.map((thing, i) => `<li data-thing="${i + 3}">${thing}</li>`).join('')}</ul>
    <p>Quan trọng nhất là cơ hội được tự tay thử.</p>
   </div>
@@ -130,11 +123,11 @@ const question = `
 const mission = `
 <section class="o-mission" id="uoc-mo" aria-labelledby="mission-title">
  <h2 id="mission-title">Mọi học sinh đều xứng đáng có cơ hội <em>tự tay khám phá khoa học.</em></h2>
- <p class="o-dream">Không cần phòng thí nghiệm hiện đại mới làm được khoa học. Có câu hỏi và vài món đồ là bắt đầu được.</p>
+ <p class="o-dream">Khoa học không bắt đầu từ phòng lab hiện đại. Nó bắt đầu từ lúc bạn tò mò muốn thử.</p>
  <dl>
-  <div><dt>Đã có</dt><dd>Thiết kế bộ kit, sổ tay 12 trang và phòng thí nghiệm ảo với đủ sáu bài. Mở ra là dùng được, không cần tài khoản.</dd></div>
-  <div><dt>Đang hướng tới</dt><dd>Những hộp kit thật đến được các lớp học còn thiếu điều kiện thực hành.</dd></div>
-  <div><dt>Chưa có</dt><dd>Khi có lớp nhận kit, chúng mình sẽ công bố số liệu ở đây.</dd></div>
+  <div><dt>CoreLab</dt><dd>Bộ kit thực tế kèm trang web và sổ tay hướng dẫn chi tiết.</dd></div>
+  <div><dt>Mục tiêu</dt><dd>Hỗ trợ trang thiết bị thí nghiệm cho các em học sinh ở các khu vực khó khăn.</dd></div>
+  <div><dt>Định hướng</dt><dd>Phát triển sản phẩm đến các trường học ở khu vực lân cận.</dd></div>
  </dl>
  <p class="o-help">Bạn có thể góp sức bằng cách làm thử một bài rồi <a href="./contact.html">gửi nhận xét</a>, giới thiệu CoreLab với thầy cô dạy Vật lí, hoặc xem <a href="./fund.html">quỹ bộ kit</a> được ghi nhận thế nào.</p>
 </section>`;

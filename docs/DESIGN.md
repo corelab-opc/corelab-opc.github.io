@@ -18,7 +18,7 @@ Two objects from the kit do the interface work. The ruler is every slider, the s
 | Yellow `#ffc845`                   | Label on the cover                | Support button only                                                        |
 | Kraft `#d8b283`                    | Box material                      | Box and ruler edges, never behind text                                     |
 | Cream, pale green, pale blue       | Question, theory and figure boxes | The same three meanings in the lab                                         |
-| Montserrat 300 and 800             | Handbook text                     | All text. Weight contrast replaces colour effects                          |
+| Montserrat 300, 450 and 800        | Handbook text                     | All text. Weight contrast replaces colour effects                          |
 | Header line and navy footer rule   | Every handbook page               | Site header and footer                                                     |
 | Tables 1 to 6, six lid icons       | Pages 4 to 9, lid                 | Worksheets, design-system page                                             |
 | Corrugated edge, navy front, label | Front face of the box             | Site footer; the logo sits on its white label                              |
@@ -74,12 +74,14 @@ The box is the only subject from first to last. One warm light from the upper le
 | ---- | ----------------------------------- | ------------------------------------- | ----------------------------------------- | ----------------------------------------- | --------------------------------------- |
 | 0    | Say what it is in five seconds      | Closed box, right, three-quarter view | Phòng thí nghiệm nằm trong một chiếc hộp. | Lid opens                                 | Two buttons                             |
 | 1    | Show that it is a course, not a toy | Higher view into the box              | Mở nắp là thấy sổ tay.                    | Handbook slides to the front              | Scroll                                  |
-| 2    | Show that every part is ordinary    | Nearly from above, box moves left     | Toàn những thứ quen tay.                  | Handbook returns, layers rise             | Labels                                  |
-| 3    | Show how it packs                   | Lower, exploded into three layers     | Ba lớp, xếp vừa một hộp cao 5 cm.         | Contents leave, lid closes, box stands up | Labels                                  |
+| 2    | Show that every part is ordinary    | Nearly from above, box moves left     | Toàn đồ dùng quen thuộc.                  | Handbook returns, layers rise             | Labels                                  |
+| 3    | Show what it is made of             | Lower, exploded into three layers     | Được tạo từ những vật dụng tái chế.       | Contents leave, lid closes, box stands up | Labels                                  |
 | 4    | The idea of the page                | Level with the printed board          | Dựng hộp lên là có bảng đo.               | A pin lands on point C                    | Dimensions                              |
 | 5    | Six reasons to use it               | One view per experiment               | Một hộp, sáu thí nghiệm.                  | Parts of one experiment replace the last  | Choose or scroll; each opens its lesson |
 
 After the story, a full-width ruler lets the visitor hang nuts and read the needle, a drag line turns the handbook drawing into the 3D scene, and the mission and fund follow.
+
+The opening carries the contest tag: the HCMUT logo, taken from the brand page of hcmut.edu.vn, and "OPC 2026". The contest's own logo is missing because no official file has been found; ask the owner for it. Headings with the class `soft` are 450 with the key words in 800, at the owner's request; elsewhere `em` is the light part.
 
 On upright screens the box takes the space that each chapter's text leaves free. With reduced motion the scene jumps between finished poses. Text hides briefly between chapters where the box would cross it.
 
