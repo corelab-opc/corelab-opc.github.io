@@ -105,7 +105,7 @@ const paper = `
 const mission = `
 <section class="mission" id="su-menh" aria-labelledby="mission-title">
  <h2 id="mission-title">Học Vật lí bằng cách <em>tự tay làm.</em></h2>
- <div class="track" data-track><div class="track-stage" aria-hidden="true"></div><p>Kéo một xe rồi thả tay. <button type="button">Đẩy xe 1</button></p></div>
+ <div class="track" data-track><div class="track-stage" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="./assets/web/carts-narrow.webp">${img('carts', '', '', 'loading="lazy"')}</picture></div><p>Kéo một xe rồi thả tay. <button type="button">Đẩy xe 1</button></p></div>
  <div class="mission-body">
   <p class="lead">CoreLab là dự án cộng đồng OPC 2026. Chúng mình muốn học sinh nào cũng được tự tay làm thí nghiệm, dù trường có phòng thực hành hay không.</p>
   <dl>
