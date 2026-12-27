@@ -2,7 +2,7 @@
 
 CoreLab is a cardboard physics kit and a virtual lab for Vietnamese high-school students. The kit holds six Grade 10 mechanics experiments. The virtual lab has the same six: a student predicts, builds, measures and explains the result with their own readings. Donations are meant to fund kits for classes.
 
-**Live site:** https://huypham-cse.github.io/corelab-web/ (interface in Vietnamese)
+**Live site:** https://corelab-opc.github.io/ (interface in Vietnamese)
 
 The site is static HTML, Tailwind CSS 4 and vanilla JavaScript, with three.js for the kit, built with Vite and published on GitHub Pages. Supabase provides accounts, private user data and server functions.
 
