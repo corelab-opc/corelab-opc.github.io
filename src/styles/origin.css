@@ -431,12 +431,6 @@ html[data-tone='night'] .plumb-line {
   font-size: 0.32px;
   font-weight: 700;
 }
-.o-squares figcaption {
-  margin-top: 0.8rem;
-  color: var(--ink-2);
-  font-size: 0.98rem;
-  font-weight: 500;
-}
 .o-number {
   grid-column: 1;
   align-self: end;
@@ -547,9 +541,6 @@ html[data-tone='night'] .plumb-line {
 }
 .o-source {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: inherit;
-  gap: 1rem var(--gap);
   padding-top: 1.2rem;
   border-top: 2px solid var(--navy);
   font-size: 0.95rem;
@@ -567,12 +558,6 @@ html[data-tone='night'] .plumb-line {
   background:
     repeating-linear-gradient(var(--paper-grid) 0 1px, transparent 1px 3.4vw),
     repeating-linear-gradient(90deg, var(--paper-grid) 0 1px, transparent 1px 3.4vw), #f6f9fd;
-}
-.o-press-head {
-  display: grid;
-  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-  align-items: end;
-  gap: 1.5rem var(--gap);
 }
 .o-wall {
   display: grid;
@@ -971,9 +956,7 @@ html[data-tone='night'] .plumb-line {
     height: 0.75rem;
     translate: 0 -50%;
   }
-  .o-data,
-  .o-press-head,
-  .o-source {
+  .o-data {
     grid-template-columns: minmax(0, 1fr);
   }
   .o-data,

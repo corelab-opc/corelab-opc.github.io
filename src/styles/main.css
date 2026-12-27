@@ -114,6 +114,13 @@ h2 em {
   font-style: normal;
   font-weight: 300;
 }
+/* The reverse: a regular heading with the words that matter in bold. */
+.soft {
+  font-weight: 450;
+}
+.soft em {
+  font-weight: 800;
+}
 p,
 li,
 dd {

@@ -5,6 +5,8 @@ const render = (width, height) => ({ render: true, size: [width, height] });
 export const images = {
   emblem: { source: 'corelab-emblem.jpg', width: 160, size: [160, 160] },
   wordmark: { source: 'corelab-wordmark.jpg', width: 900, size: [900, 450] },
+  // Official logo from the university's brand page, hcmut.edu.vn, cropped to its edges.
+  hcmut: { source: 'hcmut-logo.png', width: 160, size: [634, 640] },
   // A capture of the running moment-luc lesson, see docs/ORIGIN-STORY.md.
   'lab-screen': { source: 'corelab-lab-screen.png', width: 1400, size: [1600, 1000] },
   // Article pages as they looked on 25 December 2026, see docs/ORIGIN-STORY.md.

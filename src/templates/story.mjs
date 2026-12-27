@@ -16,7 +16,8 @@ const kitStory = `
   <div class="stage"></div>
   ${chapter(
     0,
-    `<h1><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span>một chiếc <em>hộp.</em></span></h1>
+    `<p class="contest">${img('hcmut', 'Trường Đại học Bách khoa, ĐHQG-HCM')}<span>OPC 2026</span></p>
+    <h1 class="soft"><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span><em>một chiếc hộp.</em></span></h1>
     <p class="journey-place"><a class="journey" href="./story.html"><span>Theo dõi hành trình CoreLab</span></a></p>
     <p>Các vật dụng đơn giản, phù hợp cho học sinh lớp 10 tự lắp ráp.</p>
     <p class="actions"><a class="button" href="./virtual-lab.html">Làm thử trên máy</a><a class="button button-quiet" href="./donate.html">Ủng hộ bộ kit</a></p>`,
@@ -38,9 +39,8 @@ const kitStory = `
   )}
   ${chapter(
     2,
-    `<h2>Toàn đồ dùng <em>quen thuộc.</em></h2>
-    <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>6</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>kẹp giấy</dt><dd>4</dd></div><div><dt>thước nhựa 20 cm</dt><dd>1</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>
-    <p>Còn que nối, dải đo, kim chỉ và băng gai. Hỏng món nào cũng dễ tìm thay.</p>`,
+    `<h2 class="soft">Toàn đồ dùng <em>quen thuộc.</em></h2>
+    <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>6</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>kẹp giấy</dt><dd>4</dd></div><div><dt>thước nhựa 20 cm</dt><dd>1</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>`,
     {
       cls: 'right',
       image: still(
@@ -51,19 +51,19 @@ const kitStory = `
   )}
   ${chapter(
     3,
-    `<h2>Ba lớp, xếp vừa một hộp cao 5 cm.</h2>
-    <p>Tấm nền in thước 0 đến 28 cm nằm dưới cùng. Dụng cụ xếp một lớp ở giữa. Sổ tay gập đôi đậy lên trên.</p>`,
+    `<h2>Được tạo từ những vật dụng tái chế.</h2>
+    <p>Vỏ hộp và xe lăn làm từ bìa carton, tâm quay làm từ nắp chai, bút lông cũ được dùng lại. Tất cả xếp vừa một hộp cao 5 cm.</p>`,
     { image: still('kit-layers', 'Ba lớp của hộp kit tách rời: tấm nền, dụng cụ, sổ tay') },
   )}
   ${chapter(
     4,
-    `<h2>Dựng hộp lên <em>là có bảng đo.</em></h2>
-    <p>Mặt đáy dán lưới ô vuông 1 × 1 cm và thước dọc chia đến milimét. Ghim một đinh vào điểm C là treo được thí nghiệm đầu tiên.</p>`,
+    `<h2 class="soft">Dựng hộp lên là có <em>bảng đo.</em></h2>
+    <p>Tích hợp bảng đo cho các thí nghiệm cần độ chính xác.</p>`,
     { cls: 'board', image: still('kit-board', 'Hộp kit dựng trên cạnh dài, mặt đáy là bảng kẻ vạch') },
   )}
   ${chapter(
     5,
-    `<h2>Một hộp, sáu thí nghiệm.</h2>
+    `<h2 class="soft">Một hộp, <em>sáu thí nghiệm.</em></h2>
     <ol class="contents">${experiments
       .map(
         (e, i) =>
@@ -72,7 +72,7 @@ const kitStory = `
       .join('')}</ol>`,
     { cls: 'six' },
   )}
-  <nav class="story-ruler" aria-label="Các phần của hộp kit"><i data-needle></i>${['Hộp kit', 'Mở nắp', 'Đồ bên trong', 'Ba lớp', 'Bảng đo', 'Sáu thí nghiệm'].map((name, i) => `<a href="#phan-${i}"${i ? '' : ' aria-current="step"'}><b>${i}</b><span>${name}</span></a>`).join('')}</nav>
+  <nav class="story-ruler" aria-label="Các phần của hộp kit"><i data-needle></i>${['Hộp kit', 'Mở nắp', 'Đồ bên trong', 'Đồ tái chế', 'Bảng đo', 'Sáu thí nghiệm'].map((name, i) => `<a href="#phan-${i}"${i ? '' : ' aria-current="step"'}><b>${i}</b><span>${name}</span></a>`).join('')}</nav>
  </div>
  ${stops.map((top, i) => `<span class="story-stop" style="--top:${top}"${i < 6 ? ` id="phan-${i}"` : ''}></span>`).join('')}
 </section>`;
@@ -81,8 +81,7 @@ const reading = `
 <section class="reading-band" id="doc-so" aria-labelledby="reading-title">
  <div class="reading-board" data-reading-board aria-hidden="true">${img('reading-2', '', '', 'loading="lazy"')}</div>
  <div class="reading-head">
-  <h2 id="reading-title">Treo thêm hai đai ốc. <br>Sợi thun dài ra <em>bao nhiêu?</em></h2>
-  <p>Đây là thước dọc trên bảng đo, phóng to và xoay ngang. Chạm vào đai ốc để treo, rồi đọc số ở đầu kim.</p>
+  <h2 class="soft" id="reading-title">Treo thêm hai đai ốc. <br><em>Sợi thun dài ra bao nhiêu?</em></h2>
  </div>
  <div class="reading-foot">
   <div class="hang" role="group" aria-label="Số đai ốc đang treo">${Array.from({ length: 10 }, (_, i) => `<button type="button" data-nut="${i + 1}" aria-pressed="${i < 2}" aria-label="Treo ${Math.max(2, i + 1)} đai ốc"></button>`).join('')}<p><b data-count>2</b> đai ốc</p></div>
