@@ -108,6 +108,8 @@ Pages serves the root of the `codex/pages` branch. Merging source changes does n
    git rm -rq .
    cp -R ../corelab-web/dist/. .
    touch .nojekyll
+   # Keep the scripts and styles of earlier releases: a page that is open or cached still asks for them.
+   git ls-tree -r --name-only HEAD assets | grep -E '^assets/[^/]+\.(js|css)$' | xargs git checkout HEAD --
    git add -A
    git status --short
    ```

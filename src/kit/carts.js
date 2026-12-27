@@ -120,6 +120,7 @@ export function createCarts(host) {
   stage.start();
   place();
   return {
+    stage,
     /** Cart 1 comes in from the left edge and meets cart 2. */
     push() {
       one.x = -half - 7;

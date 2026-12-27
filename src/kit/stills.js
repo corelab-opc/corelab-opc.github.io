@@ -1,6 +1,7 @@
 // Poses for the still images. Used only by scripts/render-kit.mjs.
 import { box, contactShadow, cylinder, hangingLoad, kitBox, materials, nut, pending, pushPin, THREE } from './parts.js';
 import { restState, rigFactories } from './rigs.js';
+import { createCarts } from './carts.js';
 import { READING } from './reading.js';
 import { ROOM } from './origin.js';
 import { roomDrawing } from './room.js';
@@ -133,6 +134,14 @@ export async function renderStill(name, [width, height]) {
   const host = document.getElementById('host');
   host.replaceChildren();
   host.style.cssText = `position:relative;width:${width}px;height:${height}px`;
+  if (name.startsWith('carts')) {
+    // The mission band frames itself, so its still is simply its first frame.
+    const { stage } = createCarts(host);
+    stage.renderer.setPixelRatio(1);
+    await Promise.all(pending);
+    stage.draw();
+    return finish(stage);
+  }
   const stage = createStage(host);
   stage.renderer.setPixelRatio(1);
   stage.start();
@@ -188,8 +197,11 @@ export async function renderStill(name, [width, height]) {
   await Promise.all(pending);
   frameView(stage, view, region);
   stage.draw();
-  const data = stage.renderer.domElement.toDataURL('image/png');
-  stage.renderer.dispose();
-  stage.renderer.forceContextLoss();
+  return finish(stage);
+}
+function finish({ renderer }) {
+  const data = renderer.domElement.toDataURL('image/png');
+  renderer.dispose();
+  renderer.forceContextLoss();
   return data;
 }
