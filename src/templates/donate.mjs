@@ -5,8 +5,8 @@ const vnd = (n) => new Intl.NumberFormat('vi-VN').format(n);
 const page = `
 <section class="give" id="live-donation" data-state="checking">
  <div class="give-text">
-  <h1>Góp một hộp <br>thí nghiệm.</h1>
-  <p class="lead">Khoản góp của bạn dùng để làm bộ kit Vật lí 10 cho lớp học.</p>
+  <h1>Góp một hộp <br>thí nghiệm</h1>
+  <p class="lead">Khoản góp của bạn dùng để làm bộ kit Vật lí 10 cho lớp học</p>
   <ul class="ticks"><li>Chuyển khoản qua ứng dụng ngân hàng của bạn</li><li>Mã QR điền sẵn số tiền và ghi chú của bạn</li><li>Chỉ cộng vào quỹ khi ngân hàng đã báo có</li></ul>
   <p><a class="text-link" href="./fund.html">Quỹ được ghi nhận thế nào</a></p>
   ${img('kit-hero', '')}

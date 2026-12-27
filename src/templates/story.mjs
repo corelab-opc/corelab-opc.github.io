@@ -17,7 +17,7 @@ const kitStory = `
   ${chapter(
     0,
     `<p class="contest">${img('hcmut', 'Trường Đại học Bách khoa, ĐHQG-HCM')}<span>OPC 2026</span></p>
-    <h1 class="soft"><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span><em>một chiếc hộp.</em></span></h1>
+    <h1 class="soft"><span>Phòng thí nghiệm</span> <span>nằm trong</span> <span><em>một chiếc hộp</em></span></h1>
     <p class="journey-place"><a class="journey" href="./story.html"><span>Theo dõi hành trình CoreLab</span></a></p>
     <p>Các vật dụng đơn giản, phù hợp cho học sinh lớp 10 tự lắp ráp.</p>
     <p class="actions"><a class="button" href="./virtual-lab.html">Làm thử trên máy</a><a class="button button-quiet" href="./donate.html">Ủng hộ bộ kit</a></p>`,
@@ -32,38 +32,35 @@ const kitStory = `
   )}
   ${chapter(
     1,
-    `<h2>Mở nắp là thấy sổ tay.</h2>
+    `<h2>Mở nắp là thấy sổ tay</h2>
     <p>12 trang, phần lý thuyết theo SGK Vật lí 10 bộ Kết nối tri thức. Mỗi thí nghiệm có một câu hỏi, sáu bước làm và một bảng số liệu để tự điền.</p>
     <p>Có checklist các vật dụng trong bộ kit để tránh bị thất lạc.</p>`,
     { image: still('kit-open', 'Hộp kit mở nắp, sổ tay nằm trên cùng') },
   )}
   ${chapter(
     2,
-    `<h2 class="soft">Toàn đồ dùng <em>quen thuộc.</em></h2>
+    `<h2 class="soft">Toàn đồ dùng <em>quen thuộc</em></h2>
     <dl class="counts"><div><dt>xe lăn bìa carton</dt><dd>2</dd></div><div><dt>đai ốc M8</dt><dd>10</dd></div><div><dt>dây thun</dt><dd>6</dd></div><div><dt>đinh ghim</dt><dd>6</dd></div><div><dt>kẹp giấy</dt><dd>4</dd></div><div><dt>thước nhựa 20 cm</dt><dd>1</dd></div><div><dt>tâm quay từ nắp chai</dt><dd>1</dd></div></dl>`,
     {
       cls: 'right',
-      image: still(
-        'kit-inside',
-        'Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C, thước nhựa và dải đo',
-      ),
+      image: still('kit-inside', 'Bên trong hộp: hai xe lăn, tâm quay, que, bút lông, túi B, túi C và thước nhựa'),
     },
   )}
   ${chapter(
     3,
-    `<h2>Được tạo từ những vật dụng tái chế.</h2>
-    <p>Vỏ hộp và xe lăn làm từ bìa carton, tâm quay làm từ nắp chai, bút lông cũ được dùng lại. Tất cả xếp vừa một hộp cao 5 cm.</p>`,
+    `<h2>Có cả đồ tái chế</h2>
+    <p>Xe lăn và tâm quay làm từ bìa carton thừa, nắp chai và ống hút. Nhiều món khác được mua mới. Tất cả xếp vừa một hộp cao 5 cm.</p>`,
     { image: still('kit-layers', 'Ba lớp của hộp kit tách rời: tấm nền, dụng cụ, sổ tay') },
   )}
   ${chapter(
     4,
-    `<h2 class="soft">Dựng hộp lên là có <em>bảng đo.</em></h2>
+    `<h2 class="soft">Dựng hộp lên là có <em>bảng đo</em></h2>
     <p>Tích hợp bảng đo cho các thí nghiệm cần độ chính xác.</p>`,
     { cls: 'board', image: still('kit-board', 'Hộp kit dựng trên cạnh dài, mặt đáy là bảng kẻ vạch') },
   )}
   ${chapter(
     5,
-    `<h2 class="soft">Một hộp, <em>sáu thí nghiệm.</em></h2>
+    `<h2 class="soft">Một hộp, <em>sáu thí nghiệm</em></h2>
     <ol class="contents">${experiments
       .map(
         (e, i) =>
@@ -94,7 +91,7 @@ const reading = `
 const paper = `
 <section class="paper-screen" aria-labelledby="paper-title">
  <div class="paper-text">
-  <h2 id="paper-title">Làm thử thí nghiệm <br>trên mô hình 3D.</h2>
+  <h2 id="paper-title">Làm thử thí nghiệm <br>trên mô hình 3D</h2>
   <p>Phòng thí nghiệm ảo dùng đúng bảng đo, đúng số đai ốc và đúng Bảng 1 đến Bảng 6 của sổ tay. Kéo vạch đỏ để đi từ trang giấy ra mô hình 3D.</p>
   <p>Chưa có hộp kit, bạn vẫn làm được đủ các bước. Có rồi thì xem trước cách đo.</p>
   <p class="actions"><a class="button" href="./virtual-lab.html">Vào phòng thí nghiệm ảo</a></p>
@@ -104,7 +101,7 @@ const paper = `
 
 const mission = `
 <section class="mission" id="su-menh" aria-labelledby="mission-title">
- <h2 id="mission-title">Học Vật lí bằng cách <em>tự tay làm.</em></h2>
+ <h2 id="mission-title">Học Vật lí bằng cách <em>tự tay làm</em></h2>
  <div class="track" data-track><div class="track-stage" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="./assets/web/carts-narrow.webp">${img('carts', '', '', 'loading="lazy"')}</picture></div><p>Kéo một xe rồi thả tay. <button type="button">Đẩy xe 1</button></p></div>
  <div class="mission-body">
   <p class="lead">CoreLab là dự án cộng đồng OPC 2026. Chúng mình muốn học sinh nào cũng được tự tay làm thí nghiệm, dù trường có phòng thực hành hay không.</p>
@@ -119,7 +116,7 @@ const mission = `
 
 const giving = `
 <section class="giving" aria-labelledby="giving-title">
- <h2 id="giving-title">Góp một hộp <br>cho một lớp học.</h2>
+ <h2 id="giving-title">Góp một hộp <br>cho một lớp học</h2>
  <p class="giving-key">Hộp nét vẽ còn đang chờ người góp. <span>Rê chuột qua để xem khi hộp đã thành thật.</span></p>
  <div class="giving-card"><div class="giving-total" data-fund><p>Đã xác nhận với ngân hàng tới lúc này</p><p class="money" data-fund-total>…</p><p data-fund-note role="status">Đang tải số liệu quỹ</p></div>
  <p class="actions"><a class="button button-warm" href="./donate.html">Ủng hộ bộ kit</a><a class="text-link" href="./fund.html">Xem quỹ được ghi nhận thế nào</a></p></div>
