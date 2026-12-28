@@ -4,7 +4,7 @@ export const labPages = {};
 labPages['virtual-lab.html'] = doc(
   'Phòng thí nghiệm ảo',
   'virtual-lab.html',
-  `<header class="lab-cover"><h1>Phòng <br>thí nghiệm <em>ảo</em></h1><div><p class="lead">Cùng bộ kit, cùng bảng đo, cùng phiếu số liệu với sổ tay. Bạn dự đoán, lắp, đo rồi tự rút ra kết luận.</p><p>Mỗi bài khoảng 15 đến 20 phút. Không cần tài khoản, phiếu được giữ trên trình duyệt của bạn.</p></div></header>
+  `<header class="lab-cover"><h1>Phòng <br>thí nghiệm ảo</h1><div><p class="lead">Đồng bộ hoàn toàn với bộ kit, từ bảng đo đến phiếu số liệu trong sổ tay. Bạn chỉ cần dự đoán, lắp ráp, đo đạc rồi tự rút ra kết luận.</p><p>Mỗi thí nghiệm chỉ mất khoảng 15–20 phút.</p><p>Không cần tạo tài khoản — mọi số liệu đều được tự động lưu ngay trên trình duyệt của bạn.</p></div></header>
  <ol class="lab-index">${experiments
    .map(
      (e, i) =>

@@ -332,7 +332,7 @@ html[data-tone='night'] .plumb-line {
 .o-formula {
   color: var(--navy);
   font-size: clamp(2.6rem, 7.2vw, 7.6rem);
-  font-weight: 300;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -400,9 +400,6 @@ html[data-tone='night'] .plumb-line {
 .o-data h2 {
   grid-column: 1;
 }
-.o-data h2 em {
-  white-space: nowrap;
-}
 .o-squares {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -467,6 +464,10 @@ html[data-tone='night'] .plumb-line {
 }
 .o-why p + p {
   margin-top: 1rem;
+}
+.o-why .strong {
+  color: var(--navy);
+  font-weight: 750;
 }
 .o-levels {
   grid-column: 2;
@@ -549,6 +550,10 @@ html[data-tone='night'] .plumb-line {
 .o-paper cite {
   font-style: normal;
   font-weight: 600;
+}
+.o-source cite {
+  font-style: italic;
+  font-synthesis: style;
 }
 
 /* 2. Clippings pinned to the measuring board */
@@ -731,6 +736,13 @@ html[data-tone='night'] .plumb-line {
   margin-top: 2rem;
   font-size: 1.1rem;
 }
+.o-help h3 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  font-weight: 800;
+}
+.o-help li {
+  margin-top: 0.8rem;
+}
 
 /* 5. The box closes where the homepage opens it */
 .o-end h2 span {
@@ -805,7 +817,7 @@ html[data-tone='night'] .plumb-line {
   }
   html.js .origin:not([data-still]) .o-open h1 {
     position: relative;
-    font-size: min(5.2vw, 12svh, 7.6rem);
+    font-size: min(4.7vw, 12svh, 7.2rem);
   }
   html.js .origin:not([data-still]) #nho-va-hieu {
     width: 36vw;
@@ -1012,7 +1024,7 @@ html[data-tone='night'] .plumb-line {
     max-width: none;
   }
   html.js .origin:not([data-still]) .o-open h1 {
-    font-size: min(11.8vw, 7.4svh);
+    font-size: min(10.4vw, 7.4svh);
   }
   html.js .origin:not([data-still]) #nho-va-hieu {
     width: auto;

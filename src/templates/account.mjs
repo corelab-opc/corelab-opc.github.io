@@ -5,7 +5,7 @@ const page = (title, active, heading, content) =>
   doc(
     title,
     'account.html',
-    `<div class="preview-banner" hidden>Đây là bản xem giao diện với dữ liệu mẫu <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account">${accountSidebar(active)}<section class="account-content"><h1>${heading}</h1>${content}</section></div>`,
+    `<div class="preview-banner" hidden>Đây là bản xem giao diện với dữ liệu mẫu. <a href="./login.html">Đăng nhập để xem tài khoản của bạn</a></div><div class="account">${accountSidebar(active)}<section class="account-content"><h1>${heading}</h1>${content}</section></div>`,
     `data-protected="${active}"`,
   );
 accountPages['account.html'] = page(

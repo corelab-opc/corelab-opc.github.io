@@ -2,7 +2,7 @@
 // 24 December 2026; see docs/ORIGIN-STORY.md before changing a number or adding a source.
 export const report = {
   title:
-    'Báo cáo Kết quả thực hiện nhiệm vụ, giải pháp trọng tâm năm học 2024 - 2025 và phương hướng, nhiệm vụ trọng tâm năm học 2025 - 2026',
+    'Kết quả thực hiện nhiệm vụ, giải pháp trọng tâm năm học 2024–2025 và phương hướng, nhiệm vụ trọng tâm năm học 2025–2026',
   publisher: 'Bộ Giáo dục và Đào tạo',
   date: '2025-08-22',
   where: 'trang 33, mục 7b',
