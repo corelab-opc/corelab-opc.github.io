@@ -30,13 +30,13 @@ const opening = `
    <button class="o-turn" type="button" data-turn aria-label="Kéo để xoay hộp, hoặc dùng phím mũi tên"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 9c4 11 36 11 40 0M4 9l-1 8M4 9l7 3M44 9l1 8M44 9l-7 3"/></svg>Kéo để xoay hộp</button>
   </div>
   <div class="o-beat" data-beat="0" data-on>
-   <h1 class="soft"><span>Có những điều</span> <span>không thể học</span> <span>chỉ bằng cách</span> <span><em>nhìn.</em></span></h1>
+   <h1><span>Có những điều ta</span> <span>không thể hiểu</span> <span>chỉ bằng cách</span> <span>nhìn</span></h1>
    <p class="o-cue"><a href="#nho-va-hieu">Cuộn để khám phá</a></p>
   </div>
   <div class="o-beat" data-beat="1" id="nho-va-hieu">
    <p class="o-formula" aria-label="F bằng k nhân delta l"><span aria-hidden="true">F = k·|Δℓ|</span></p>
-   <p class="o-say">Công thức và định luật <br>đều có thể học thuộc.</p>
-   <p class="o-say strong">Muốn hiểu thật, bạn cần tự đặt câu hỏi và tự tay thử.</p>
+   <p class="o-say">Công thức và định luật <br>đều có thể học thuộc</p>
+   <p class="o-say strong">Nhưng muốn hiểu thật, bạn phải tự đặt câu hỏi và trải nghiệm</p>
   </div>
  </div>
 </section>`;
@@ -55,25 +55,24 @@ const gridNumbers = Array.from({ length: 11 }, (_, i) =>
 ).join('');
 const data = `
 <section class="o-data" id="dieu-kien" aria-labelledby="data-title">
- <h2 id="data-title">Khi điều kiện <br>học tập chưa <em>đồng đều.</em></h2>
+ <h2 id="data-title">Khi điều kiện <br>học tập chưa đồng&nbsp;đều</h2>
  <figure class="o-squares" data-watch>
   <svg viewBox="-1.05 -.35 11.5 10.7" role="img" aria-label="Lưới 100 ô vuông. 38,73 ô được tô, phần còn lại để trống.">
    <rect class="kraft" x="-1" y="-.3" width="11.4" height="10.6"/><rect class="paper" x="-.8" y="-.1" width="11" height="10.2"/>
    <g class="filled">${squares}</g><path class="lines" d="${gridLines}"/><g class="numbers">${gridNumbers}</g>
   </svg>
  </figure>
- <div class="o-number"><p class="o-big"><span class="sr-only">38,73%</span><span aria-hidden="true" data-count="${share}">${percent(share)}</span><i aria-hidden="true">%</i></p><p>Tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu ở cấp THPT.</p></div>
+ <div class="o-number"><p class="o-big"><span class="sr-only">38,73%</span><span aria-hidden="true" data-count="${share}">${percent(share)}</span><i aria-hidden="true">%</i></p><p>Tỷ lệ đáp ứng nhu cầu thiết bị dạy học tối thiểu ở cấp THPT</p></div>
  <div class="o-why">
-  <p>Những bài học thực hành cần nhiều hơn một cuốn sách giáo khoa. Với một môn thực nghiệm như Vật lí, đọc về một hiện tượng và tự mình quan sát hiện tượng ấy là hai việc cách nhau rất xa.</p>
-  <p>Học sinh không thiếu tò mò hay khả năng. Các bạn thiếu dụng cụ để thử.</p>
+  <p>Với môn học thực nghiệm như Vật lí, một cuốn sách giáo khoa là chưa đủ. Đọc về các hiện tượng và tự ta quan sát nó là hai thế giới hoàn toàn khác nhau.</p>
+  <p class="strong">Học sinh không thiếu sự tò mò <br>Các bạn chỉ thiếu một bộ dụng cụ để thử nghiệm</p>
  </div>
  <div class="o-levels" data-watch>
   <h3>Cùng báo cáo, theo từng cấp học</h3>
   <dl>${[...report.levels, ['Trung bình cả nước', report.average]].map(([name, value], i) => `<div${name === 'THPT' ? ' class="here"' : i === 4 ? ' class="all"' : ''}><dt>${name}</dt><dd><i style="--v:${value}" aria-hidden="true"></i><b>${percent(value)}%</b></dd></div>`).join('')}</dl>
   <div class="o-axis" aria-hidden="true">${[0, 25, 50, 75, 100].map((v) => `<span style="--v:${v}">${v}</span>`).join('')}</div>
-  <p class="fine">${out(report.averageBefore, 'Xem bài đối chiếu', 'Pháp Luật TP.HCM, 19/8/2024')}</p>
  </div>
- <div class="o-source"><p><b>Nguồn.</b> ${report.publisher}, <cite>${report.title}</cite>, ngày ${day(report.date)}, ${report.where}. ${out(report.url, 'Mở báo cáo gốc', 'PDF, trang 33')}</p></div>
+ <div class="o-source"><p><b>Nguồn:</b> Báo cáo <cite>${report.title}</cite>, ${report.publisher} (${report.date.split('-').reverse().join('/')}), ${report.where}. ${out(report.url, 'Mở báo cáo gốc', 'PDF, trang 33')}</p></div>
 </section>`;
 
 // Each card is the real article page; its headline is repeated as text because it gets small on a phone.
@@ -83,7 +82,7 @@ const clip = (id) => {
 };
 const press = `
 <section class="o-press" id="tiet-hoc" aria-labelledby="press-title">
- <h2 id="press-title">Báo chí nói gì về chuyện <em>dạy chay, học chay</em></h2>
+ <h2 id="press-title">Góc nhìn báo chí về <br><em>thực trạng dạy chay, học chay</em></h2>
  <div class="o-wall" data-watch>
   ${clip('nld')}
   ${clip('giaoduc')}
@@ -94,42 +93,49 @@ const press = `
   ${clip('dantri')}
   ${clip('thoidai')}
  </div>
- <p class="o-paper"><b>Đọc thêm.</b> ${paper.author}, <cite>${paper.title}</cite>, ${paper.journal}. ${out(paper.url, 'Xem bài nghiên cứu', paper.title)}</p>
+ <p class="o-paper"><b>Đọc thêm</b> ${paper.author}, <cite>${paper.title}</cite>, ${paper.journal}. ${out(paper.url, 'Xem bài nghiên cứu', paper.title)}</p>
 </section>`;
 
-const things = ['Một chiếc hộp carton.', 'Đai ốc và dây thun.', 'Xe tái chế.', 'Sổ tay CoreLab.'];
+const things = ['Một chiếc hộp carton', 'Đai ốc và dây thun', 'Xe tái chế', 'Sổ tay CoreLab'];
 const question = `
 <section class="o-scene o-room" id="cau-hoi" data-scene="room" style="--beats:7" aria-labelledby="question">
  <div class="o-frame">
   <div class="o-slot" data-slot></div>
-  <div class="o-beat" data-beat="0"><h2 id="question">Phòng thí nghiệm <em>có cần là một căn phòng không?</em></h2></div>
+  <div class="o-beat" data-beat="0"><h2 id="question">Phòng thí nghiệm có nhất thiết phải là một căn phòng?</h2></div>
   <div class="o-beat" data-beat="1">
-   <p class="o-say">Ta vẫn quen hình dung nó như thế này. Có bảng, có bàn dài, có tủ dụng cụ.</p>
+   <p class="o-say">Chúng ta vốn quen với hình ảnh một căn phòng rộng với dãy bàn dài và tủ đầy dụng cụ.</p>
    ${still('room-lines', 'Bản vẽ nét một phòng thí nghiệm nhìn từ trên cao: bảng có hình vẽ, năm bàn đặt dụng cụ, ghế tròn và tủ kính')}
   </div>
   <div class="o-beat" data-beat="2">
-   <p class="o-say strong">Nếu những món đồ quen thuộc cũng ghép được thành một bộ thí nghiệm?</p>
-   <p class="o-say">Đó là câu hỏi mà CoreLab muốn tìm lời giải.</p>
+   <p class="o-say strong">Nhưng liệu những vật dụng ngay quanh ta có thể tạo nên một bộ thí nghiệm thực sự?</p>
+   <p class="o-say">Từ câu hỏi ấy, hành trình của CoreLab chính thức bắt đầu!</p>
    ${still('room-kit', 'Hộp kit CoreLab mở nắp, đặt đúng vị trí của căn phòng trong bản vẽ')}
   </div>
   <div class="o-beat o-things" data-beat="3 4 5 6">
    <h3>CoreLab bắt đầu từ:</h3>
    <ul>${things.map((thing, i) => `<li data-thing="${i + 3}">${thing}</li>`).join('')}</ul>
-   <p>Quan trọng nhất là cơ hội được tự tay thử.</p>
+   <p>Quan trọng nhất là cơ hội được tự tay thử</p>
   </div>
  </div>
 </section>`;
 
 const mission = `
 <section class="o-mission" id="uoc-mo" aria-labelledby="mission-title">
- <h2 id="mission-title">Mọi học sinh đều xứng đáng có cơ hội <em>tự tay khám phá khoa học.</em></h2>
- <p class="o-dream">Khoa học không bắt đầu từ phòng lab hiện đại. Nó bắt đầu từ lúc bạn tò mò muốn thử.</p>
+ <h2 id="mission-title">Mọi học sinh đều xứng đáng được tự tay khám phá khoa học</h2>
+ <p class="o-dream">Vì khoa học không bắt đầu từ một phòng lab hiện đại, mà từ khoảnh khắc bạn tò mò muốn thử</p>
  <dl>
-  <div><dt>CoreLab</dt><dd>Bộ kit thực tế kèm trang web và sổ tay hướng dẫn chi tiết.</dd></div>
-  <div><dt>Mục tiêu</dt><dd>Hỗ trợ trang thiết bị thí nghiệm cho các em học sinh ở các khu vực khó khăn.</dd></div>
-  <div><dt>Định hướng</dt><dd>Phát triển sản phẩm đến các trường học ở khu vực lân cận.</dd></div>
+  <div><dt>CoreLab</dt><dd>Bộ kit thực nghiệm kèm nền tảng web và sổ tay hướng dẫn chi tiết.</dd></div>
+  <div><dt>Mục tiêu</dt><dd>Mang thiết bị thí nghiệm đến với các em học sinh tại các khu vực khó khăn.</dd></div>
+  <div><dt>Định hướng</dt><dd>Mở rộng và phát triển sản phẩm đến các trường học khu vực lân cận.</dd></div>
  </dl>
- <p class="o-help">Bạn có thể góp sức bằng cách làm thử một bài rồi <a href="./contact.html">gửi nhận xét</a>, giới thiệu CoreLab với thầy cô dạy Vật lí, hoặc xem <a href="./fund.html">quỹ bộ kit</a> được ghi nhận thế nào.</p>
+ <div class="o-help">
+  <h3>Chọn đồng hành ngay cùng CoreLab:</h3>
+  <ul>
+   <li><b>Góp ý cho trang web:</b> Trải nghiệm và <a href="./contact.html">gửi nhận xét</a> để CoreLab hoàn thiện hơn.</li>
+   <li><b>Truyền thông:</b> Giới thiệu cho bạn bè và các thầy cô dạy Vật lí về CoreLab.</li>
+   <li><b>Góp quỹ bộ kit:</b> Chung tay để CoreLab tận tay trao tặng những bộ dụng cụ thí nghiệm đến các bạn học sinh khó khăn. Bạn có thể theo dõi minh bạch cách <a href="./fund.html">quỹ được ghi nhận và sử dụng</a>.</li>
+  </ul>
+ </div>
 </section>`;
 
 const ending = `
@@ -137,8 +143,8 @@ const ending = `
  <div class="o-frame">
   <div class="o-slot" data-slot>${still('kit-hero', 'Hộp kit thí nghiệm Vật Lí 10 của CoreLab đã đóng nắp')}</div>
   <div class="o-beat" data-on>
-   <h2 id="end-title"><span>Mở hộp ra</span> <span><em>là bắt đầu được.</em></span></h2>
-   <p>CoreLab chưa giúp được mọi lớp học, nhưng mỗi hộp kit là thêm một nhóm học sinh được tự làm thí nghiệm.</p>
+   <h2 id="end-title"><span>Mở hộp ra</span> <span>là bắt đầu được</span></h2>
+   <p>CoreLab chưa thể giúp được mọi lớp học, nhưng mỗi một bộ kit trao đi là thêm một nhóm học sinh được tự tay làm thí nghiệm.</p>
    <p class="actions"><a class="button" href="./index.html">Khám phá bộ kit CoreLab</a><a class="button button-quiet" href="./virtual-lab.html">Làm thử thí nghiệm</a></p>
    <p class="o-give"><a class="text-link" href="./donate.html">Đồng hành cùng CoreLab</a></p>
   </div>
@@ -156,7 +162,7 @@ export const originPages = {
       foot: false,
       header: header + plumb,
       about:
-        'Vì sao có CoreLab: câu chuyện về điều kiện học thực hành, những người tự làm dụng cụ, và một phòng thí nghiệm nằm trong chiếc hộp carton.',
+        'Vì sao có CoreLab: câu chuyện về điều kiện học thực hành, những người tự làm dụng cụ, và một phòng thí nghiệm nằm trong chiếc hộp carton',
     },
   ),
 };

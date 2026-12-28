@@ -107,23 +107,27 @@
   width: auto;
   height: 2.3rem;
 }
+/* No italic font is loaded, so the browser slants the regular one. */
+.chapter-text i {
+  font-synthesis: style;
+}
 .counts {
   display: grid;
   grid-template-columns: 1fr;
 }
+/* Name first, then "× 2", so a quantity does not read as a list number. */
 .counts div {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
   padding: 0.3rem 0;
   border-bottom: 1px solid var(--grid);
 }
 .counts dd {
-  width: 3.4rem;
+  flex: none;
   color: var(--navy);
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.03em;
@@ -261,7 +265,7 @@
   html.js .kit-story:not([data-still]) .opening h1 {
     font-size: min(6.7vw, 10.8svh, 8.4rem);
   }
-  html.js .kit-story:not([data-still]) .opening .chapter-text > p {
+  html.js .kit-story:not([data-still]) .opening .chapter-text > p:not(.actions) {
     max-width: 25em;
   }
   html.js .kit-story:not([data-still]) .contents li > div {
@@ -395,14 +399,15 @@
     flex-direction: column-reverse;
     align-items: stretch;
   }
-  /* The buttons share a row and the tag is small, which leaves the box its room. */
+  /* The buttons share a row where they fit and the tag is small, which leaves the box its room. */
   html.js .kit-story:not([data-still]) .opening .actions {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 0.6rem;
     margin-top: 1.2rem;
   }
   html.js .kit-story:not([data-still]) .opening .button {
     padding-inline: clamp(0.5rem, 3.2vw, 1.45rem);
+    font-size: clamp(0.8rem, 3.7vw, 1rem);
     white-space: nowrap;
   }
   .chapter-text > .contest {
@@ -422,8 +427,7 @@
     line-height: 1.3;
   }
   html.js .kit-story:not([data-still]) .counts dd {
-    width: 2.3rem;
-    font-size: 1.5rem;
+    font-size: 1.25rem;
   }
   /* One experiment at a time on phones: the active row is large and the others become a number strip. */
   html.js .kit-story:not([data-still]) .contents {
@@ -463,7 +467,7 @@
     color: #a94a08;
   }
   html.js .kit-story:not([data-still]) .opening .button {
-    padding-inline: 1.05rem;
+    padding-inline: clamp(0.5rem, 3.2vw, 1.05rem);
   }
   html.js .kit-story:not([data-still]) .contents li p {
     color: var(--navy);
@@ -487,10 +491,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 0 1.25rem;
   }
-  html.js .kit-story:not([data-still]) .counts dd {
-    flex: none;
-    width: 2.6rem;
-  }
   html.js .kit-story:not([data-still]) .counts div {
     gap: 0.6rem;
   }
@@ -503,8 +503,8 @@
   }
   html.js .kit-story:not([data-still]) .opening .button {
     min-height: 2.75rem;
-    padding-inline: 0.8rem;
-    font-size: 0.92rem;
+    padding-inline: clamp(0.5rem, 3.2vw, 0.8rem);
+    font-size: clamp(0.8rem, 3.7vw, 0.92rem);
   }
   html.js .kit-story:not([data-still]) .opening .actions {
     gap: 0.5rem;
@@ -601,6 +601,11 @@
 .reading-foot {
   max-width: 62%;
   padding: 1rem var(--gutter) 1.6rem;
+}
+.hang-hint {
+  margin-bottom: 0.4rem;
+  color: var(--navy);
+  font-weight: 700;
 }
 .hang {
   display: flex;
@@ -787,7 +792,8 @@
 }
 .mission h2 em {
   display: block;
-  color: var(--yellow);
+  color: var(--orange);
+  font-weight: 800;
 }
 .track {
   position: relative;
@@ -835,6 +841,9 @@
 .mission-body .lead {
   max-width: 30rem;
 }
+.mission-body .lead p + p {
+  margin-top: 0.8rem;
+}
 .mission dl div {
   display: grid;
   grid-template-columns: 11rem 1fr;
@@ -847,11 +856,18 @@
   font-weight: 700;
 }
 /* The six icons printed on the lid. They are drawn line by line when they come into view. */
+.lid-title {
+  margin-top: clamp(3rem, 6vw, 6rem);
+  color: #fff;
+  font-size: clamp(1.6rem, 2.8vw, 2.8rem);
+  font-weight: 800;
+  text-align: center;
+}
 .lid-row {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1rem;
-  margin-top: clamp(3rem, 6vw, 6rem);
+  margin-top: clamp(1.2rem, 2vw, 2rem);
 }
 .lid-row a {
   display: grid;
@@ -896,7 +912,7 @@
   background: linear-gradient(#cfe1f7, #eaf2fb 42%);
 }
 .giving h2 {
-  font-size: clamp(2.6rem, 6.6vw, 7.6rem);
+  font-size: clamp(2.05rem, 5.6vw, 6.4rem);
 }
 .giving-field {
   position: absolute;
@@ -918,16 +934,6 @@
     #000 62%,
     transparent
   );
-}
-@media (hover: none) {
-  .giving-key span {
-    display: none;
-  }
-}
-.giving-key {
-  margin-top: 1rem;
-  font-size: var(--lead);
-  font-weight: 500;
 }
 .giving-card {
   width: fit-content;

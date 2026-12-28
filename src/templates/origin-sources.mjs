@@ -2,7 +2,7 @@
 // 24 December 2026; see docs/ORIGIN-STORY.md before changing a number or adding a source.
 export const report = {
   title:
-    'Báo cáo Kết quả thực hiện nhiệm vụ, giải pháp trọng tâm năm học 2024 - 2025 và phương hướng, nhiệm vụ trọng tâm năm học 2025 - 2026',
+    'Kết quả thực hiện nhiệm vụ, giải pháp trọng tâm năm học 2024–2025 và phương hướng, nhiệm vụ trọng tâm năm học 2025–2026',
   publisher: 'Bộ Giáo dục và Đào tạo',
   date: '2025-08-22',
   where: 'trang 33, mục 7b',
@@ -15,8 +15,6 @@ export const report = {
     ['THPT', 38.73],
   ],
   average: 50.63,
-  // The press already quoted 50.63% for the 2023-2024 school year, with other figures for each level.
-  averageBefore: 'https://tuoitre.vn/plo/bo-gddt-trung-binh-moi-lop-tieu-hoc-co-316-hoc-sinh-post805891.html',
 };
 
 /** `title` is the original headline, word for word. `summary` is ours. */
